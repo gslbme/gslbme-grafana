@@ -1,0 +1,8 @@
+# Credentials: never commit them
+*.password
+.env
+
+*.bak
+.DS_Store
+.idea/
+.vscode/

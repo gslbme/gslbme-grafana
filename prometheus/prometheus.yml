@@ -1,0 +1,33 @@
+# Prometheus scrape configuration for the GSLB.me REST API 3.0.
+#
+# Each GSLB.me username can call each endpoint once every 300 seconds, so keep
+# scrape_interval at 5m or more. Earlier calls get HTTP 429.
+#
+# Set username (in both jobs) to your GSLB.me username. The API password goes in
+# the password_file, on a single line.
+
+global:
+  scrape_interval: 5m
+
+scrape_configs:
+  - job_name: gslbme-zones
+    scheme: https
+    metrics_path: /3.0/prometheus/zones
+    scrape_interval: 5m
+    scrape_timeout: 60s
+    basic_auth:
+      username: "you@example.com"
+      password_file: /etc/prometheus/gslbme.password
+    static_configs:
+      - targets: ["api.gslb.me"]
+
+  - job_name: gslbme-geohosts
+    scheme: https
+    metrics_path: /3.0/prometheus/geohosts
+    scrape_interval: 5m
+    scrape_timeout: 60s
+    basic_auth:
+      username: "you@example.com"
+      password_file: /etc/prometheus/gslbme.password
+    static_configs:
+      - targets: ["api.gslb.me"]
