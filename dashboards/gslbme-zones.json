@@ -8,7 +8,7 @@
     "gslb"
   ],
   "schemaVersion": 39,
-  "version": 1,
+  "version": 2,
   "editable": true,
   "graphTooltip": 1,
   "refresh": "5m",
@@ -666,6 +666,7 @@
           "expr": "sum by (zone) (rate(gslbme_zone_record_queries_total{job=~\"$job\",zone=~\"$zone\",type=~\"$type\"}[$__rate_interval]))\nand on (zone)\ntopk(8, sum by (zone) (increase(gslbme_zone_record_queries_total{job=~\"$job\",zone=~\"$zone\",type=~\"$type\"}[$__range] @ end())))",
           "instant": false,
           "range": true,
+          "interval": "5m",
           "legendFormat": "{{zone}}",
           "format": "time_series",
           "refId": "A"
@@ -748,6 +749,7 @@
           "expr": "sum by (type) (rate(gslbme_zone_record_queries_total{job=~\"$job\",zone=~\"$zone\",type=~\"$type\"}[$__rate_interval]))\nand on (type)\ntopk(8, sum by (type) (increase(gslbme_zone_record_queries_total{job=~\"$job\",zone=~\"$zone\",type=~\"$type\"}[$__range] @ end())))",
           "instant": false,
           "range": true,
+          "interval": "5m",
           "legendFormat": "{{type}}",
           "format": "time_series",
           "refId": "A"
@@ -1370,6 +1372,7 @@
           "expr": "min by (job) (last_over_time(up{job=~\"$job\"}[6m]))",
           "instant": false,
           "range": true,
+          "interval": "5m",
           "legendFormat": "{{job}}",
           "format": "time_series",
           "refId": "A"
@@ -1453,6 +1456,7 @@
           "expr": "max by (job) (last_over_time(scrape_duration_seconds{job=~\"$job\"}[6m]))",
           "instant": false,
           "range": true,
+          "interval": "5m",
           "legendFormat": "{{job}} total",
           "format": "time_series",
           "refId": "A"
@@ -1466,6 +1470,7 @@
           "expr": "max by (job) (last_over_time(gslbme_exporter_duration_seconds{job=~\"$job\"}[6m]))",
           "instant": false,
           "range": true,
+          "interval": "5m",
           "legendFormat": "{{job}} inside the API",
           "format": "time_series",
           "refId": "B"
@@ -1548,6 +1553,7 @@
           "expr": "max by (job) (last_over_time(scrape_samples_scraped{job=~\"$job\"}[6m]))",
           "instant": false,
           "range": true,
+          "interval": "5m",
           "legendFormat": "{{job}}",
           "format": "time_series",
           "refId": "A"

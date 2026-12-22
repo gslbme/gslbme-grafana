@@ -8,7 +8,7 @@
     "gslb"
   ],
   "schemaVersion": 39,
-  "version": 1,
+  "version": 2,
   "editable": true,
   "graphTooltip": 1,
   "refresh": "5m",
@@ -695,6 +695,7 @@
           "expr": "sum by (geohost) (rate(gslbme_geohost_requests_total{job=~\"$job\",geohost=~\"$geohost\"}[$__rate_interval]))\nand on (geohost)\ntopk(8, sum by (geohost) (increase(gslbme_geohost_requests_total{job=~\"$job\",geohost=~\"$geohost\"}[$__range] @ end())))",
           "instant": false,
           "range": true,
+          "interval": "5m",
           "legendFormat": "{{geohost}}",
           "format": "time_series",
           "refId": "A"
@@ -777,6 +778,7 @@
           "expr": "sum(rate(gslbme_geohost_requests_total{job=~\"$job\",geohost=~\"$geohost\"}[$__rate_interval]))",
           "instant": false,
           "range": true,
+          "interval": "5m",
           "legendFormat": "Requests",
           "format": "time_series",
           "refId": "A"
@@ -790,6 +792,7 @@
           "expr": "sum(rate(gslbme_geohost_responses_total{job=~\"$job\",geohost=~\"$geohost\"}[$__rate_interval]))",
           "instant": false,
           "range": true,
+          "interval": "5m",
           "legendFormat": "Responses",
           "format": "time_series",
           "refId": "B"
@@ -885,6 +888,7 @@
           "expr": "sum by (geohost, target) (rate(gslbme_geohost_target_responses_total{job=~\"$job\",geohost=~\"$geohost\"}[$__rate_interval]))\nand on (geohost, target)\ntopk(8, sum by (geohost, target) (increase(gslbme_geohost_target_responses_total{job=~\"$job\",geohost=~\"$geohost\"}[$__range] @ end())))",
           "instant": false,
           "range": true,
+          "interval": "5m",
           "legendFormat": "{{geohost}} \u00b7 {{target}}",
           "format": "time_series",
           "refId": "A"
@@ -1920,6 +1924,7 @@
           "expr": "sum by (list_type, list) (rate(gslbme_geohost_firewall_list_matches_total{job=~\"$job\",geohost=~\"$geohost\"}[$__rate_interval]))\nand on (list_type, list)\ntopk(8, sum by (list_type, list) (increase(gslbme_geohost_firewall_list_matches_total{job=~\"$job\",geohost=~\"$geohost\"}[$__range] @ end())))",
           "instant": false,
           "range": true,
+          "interval": "5m",
           "legendFormat": "{{list}} ({{list_type}})",
           "format": "time_series",
           "refId": "A"
@@ -2003,6 +2008,7 @@
           "expr": "sum by (reputation) (rate(gslbme_geohost_firewall_reputation_matches_total{job=~\"$job\",geohost=~\"$geohost\"}[$__rate_interval]))\nand on (reputation)\ntopk(8, sum by (reputation) (increase(gslbme_geohost_firewall_reputation_matches_total{job=~\"$job\",geohost=~\"$geohost\"}[$__range] @ end())))",
           "instant": false,
           "range": true,
+          "interval": "5m",
           "legendFormat": "{{reputation}}",
           "format": "time_series",
           "refId": "A"
@@ -2369,6 +2375,7 @@
           "expr": "min by (job) (last_over_time(up{job=~\"$job\"}[6m]))",
           "instant": false,
           "range": true,
+          "interval": "5m",
           "legendFormat": "{{job}}",
           "format": "time_series",
           "refId": "A"
@@ -2452,6 +2459,7 @@
           "expr": "max by (job) (last_over_time(scrape_duration_seconds{job=~\"$job\"}[6m]))",
           "instant": false,
           "range": true,
+          "interval": "5m",
           "legendFormat": "{{job}} total",
           "format": "time_series",
           "refId": "A"
@@ -2465,6 +2473,7 @@
           "expr": "max by (job) (last_over_time(gslbme_exporter_duration_seconds{job=~\"$job\"}[6m]))",
           "instant": false,
           "range": true,
+          "interval": "5m",
           "legendFormat": "{{job}} inside the API",
           "format": "time_series",
           "refId": "B"
@@ -2547,6 +2556,7 @@
           "expr": "max by (job) (last_over_time(scrape_samples_scraped{job=~\"$job\"}[6m]))",
           "instant": false,
           "range": true,
+          "interval": "5m",
           "legendFormat": "{{job}}",
           "format": "time_series",
           "refId": "A"
