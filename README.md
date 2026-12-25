@@ -258,4 +258,4 @@ docs/images/             screenshots
 
 ## License
 
-Apache License, Version 2.0 — see [LICENSE.md](/LICENSE.md)
+Apache License, Version 2.0 — see [LICENSE](/LICENSE)
